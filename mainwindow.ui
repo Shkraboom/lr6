@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>780</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Лаб. 6 — ДПФ круга/квадрата (QCustomPlot)</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout_main">
+    <item>
+     <layout class="QVBoxLayout" name="verticalLayout_left">
+      <item>
+       <widget class="QGroupBox" name="groupFunctionParams">
+        <property name="title">
+         <string>Параметры функции</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_func">
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_shape">
+           <item>
+            <widget class="QRadioButton" name="radioCircle">
+             <property name="text">
+              <string>Круг</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QRadioButton" name="radioSquare">
+             <property name="text">
+              <string>Квадрат</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_shape">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_diameter">
+           <item>
+            <widget class="QLabel" name="labelDiameter">
+             <property name="text">
+              <string>Диаметр круга (сторона квадрата)</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QDoubleSpinBox" name="spinDiameterMm">
+             <property name="decimals">
+              <number>6</number>
+             </property>
+             <property name="minimum">
+              <double>1.000000000000000e-06</double>
+             </property>
+             <property name="maximum">
+              <double>1.000000000000000e+06</double>
+             </property>
+             <property name="value">
+              <double>1.000000000000000e+00</double>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="labelMm">
+             <property name="text">
+              <string>мм</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupDisplayParams">
+        <property name="title">
+         <string>Оси на графиках спектра</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_disp">
+         <item>
+          <widget class="QLabel" name="labelDisplayUnits">
+           <property name="text">
+            <string>Шкала по ν_x, ν_y (и сечениям):</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_display">
+           <item>
+            <widget class="QRadioButton" name="radioAxisMicrometers">
+             <property name="text">
+              <string>ν, 1/мм</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QRadioButton" name="radioAxisPixels">
+             <property name="text">
+              <string>индекс отсчёта</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnRedraw">
+             <property name="text">
+              <string>Перерисовать</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_disp">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <spacer name="verticalSpacer_left">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="groupCalcParams">
+      <property name="title">
+       <string>Параметры вычислений</string>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>260</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>340</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_calc">
+       <item>
+        <layout class="QFormLayout" name="formLayout_calc">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_sampleSize">
+           <property name="text">
+            <string>Размер выборки</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QComboBox" name="comboSampleSize">
+           <property name="currentText">
+            <string>512</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>128</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>256</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>512</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>1024</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>2048</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_sourceParam">
+           <property name="text">
+            <string>Исходный параметр для вычислений:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QComboBox" name="comboSourceParam">
+           <property name="currentText">
+            <string>Шаг по функции [мм]</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>Шаг по функции [мм]</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Шаг по спектру Δν [1/мм]</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="label_stepF">
+           <property name="text">
+            <string>Шаг по функции</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <layout class="QHBoxLayout" name="horizontalLayout_stepF">
+           <item>
+            <widget class="QDoubleSpinBox" name="spinStepFunction">
+             <property name="decimals">
+              <number>6</number>
+             </property>
+             <property name="minimum">
+              <double>1.000000000000000e-10</double>
+             </property>
+             <property name="maximum">
+              <double>1.000000000000000e+03</double>
+             </property>
+             <property name="value">
+              <double>1.000000000000000e-01</double>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_unitF">
+             <property name="text">
+              <string>мм</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="label_stepS">
+           <property name="text">
+            <string>Шаг по спектру</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <layout class="QHBoxLayout" name="horizontalLayout_stepS">
+           <item>
+            <widget class="QDoubleSpinBox" name="spinStepSpectr">
+             <property name="decimals">
+              <number>6</number>
+             </property>
+             <property name="minimum">
+              <double>1.000000000000000e-10</double>
+             </property>
+             <property name="maximum">
+              <double>1.000000000000000e+03</double>
+             </property>
+             <property name="value">
+              <double>1.953125000000000e-02</double>
+             </property>
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_unitS">
+             <property name="text">
+              <string>1/мм</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_buttons">
+         <item>
+          <widget class="QPushButton" name="btnRecalculate">
+           <property name="text">
+            <string>Пересчитать шаги</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnCalculate">
+           <property name="text">
+            <string>Вычислить</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnResetAll">
+           <property name="text">
+            <string>Сбросить все параметры</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="verticalSpacer_calc">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QSplitter" name="splitterPlots">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
+      </property>
+      <widget class="QCustomPlot" name="plot2d" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>320</width>
+         <height>240</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QSplitter" name="splitterSlices">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="childrenCollapsible">
+        <bool>false</bool>
+       </property>
+       <widget class="QCustomPlot" name="plotSliceX" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>200</width>
+          <height>160</height>
+         </size>
+        </property>
+       </widget>
+       <widget class="QCustomPlot" name="plotSliceY" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>200</width>
+          <height>160</height>
+         </size>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <customwidgets>
+  <customwidget>
+   <class>QCustomPlot</class>
+   <extends>QWidget</extends>
+   <header location="global">qcustomplot.h</header>
+  </customwidget>
+ </customwidgets>
+ <connections/>
+</ui>
